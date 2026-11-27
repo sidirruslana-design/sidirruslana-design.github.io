@@ -1,18 +1,5 @@
 [
   {
-    "id": "seed-04",
-    "title": "UI/UX Design - Pet care app",
-    "subtitle": "UI/UX Design · Mobile App · 2026",
-    "viewerTitle": null,
-    "category": "apps",
-    "cover": "assets/projects/project-03.png",
-    "photos": [
-      "assets/projects/project-03.png"
-    ],
-    "createdAt": 1795810158588,
-    "updatedAt": 1795810158588
-  },
-  {
     "id": "seed-05",
     "title": "UI/UX Design - Pet care app",
     "subtitle": "UI/UX Design · Mobile App · 2026",
