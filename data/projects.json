@@ -1,0 +1,172 @@
+[
+  {
+    "id": "seed-01",
+    "title": "Intelsy - Your Chat",
+    "subtitle": "UI/UX Design · Landing · 2026",
+    "viewerTitle": null,
+    "category": "landing",
+    "cover": "assets/projects/intelsy-01.png",
+    "photos": [
+      "assets/projects/intelsy-01.png",
+      "assets/projects/intelsy-02.png"
+    ],
+    "createdAt": 1795810158591,
+    "updatedAt": 1795810158591
+  },
+  {
+    "id": "seed-02",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": "Pet care app - Environment",
+    "category": "apps",
+    "cover": "assets/projects/project-01.png",
+    "photos": [
+      "assets/projects/project-01.png"
+    ],
+    "createdAt": 1795810158590,
+    "updatedAt": 1795810158590
+  },
+  {
+    "id": "seed-03",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": null,
+    "category": "apps",
+    "cover": "assets/projects/project-02.png",
+    "photos": [
+      "assets/projects/project-02.png"
+    ],
+    "createdAt": 1795810158589,
+    "updatedAt": 1795810158589
+  },
+  {
+    "id": "seed-04",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": null,
+    "category": "apps",
+    "cover": "assets/projects/project-03.png",
+    "photos": [
+      "assets/projects/project-03.png"
+    ],
+    "createdAt": 1795810158588,
+    "updatedAt": 1795810158588
+  },
+  {
+    "id": "seed-05",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": null,
+    "category": "apps",
+    "cover": "assets/projects/project-04.png",
+    "photos": [
+      "assets/projects/project-04.png"
+    ],
+    "createdAt": 1795810158587,
+    "updatedAt": 1795810158587
+  },
+  {
+    "id": "seed-06",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": null,
+    "category": "websites",
+    "cover": "assets/projects/project-05.png",
+    "photos": [
+      "assets/projects/project-05.png"
+    ],
+    "createdAt": 1795810158586,
+    "updatedAt": 1795810158586
+  },
+  {
+    "id": "seed-07",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": null,
+    "category": "landing",
+    "cover": "assets/projects/project-06.png",
+    "photos": [
+      "assets/projects/project-06.png"
+    ],
+    "createdAt": 1795810158585,
+    "updatedAt": 1795810158585
+  },
+  {
+    "id": "seed-08",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": null,
+    "category": "websites",
+    "cover": "assets/projects/project-07.png",
+    "photos": [
+      "assets/projects/project-07.png"
+    ],
+    "createdAt": 1795810158584,
+    "updatedAt": 1795810158584
+  },
+  {
+    "id": "seed-09",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": null,
+    "category": "landing",
+    "cover": "assets/projects/project-08.png",
+    "photos": [
+      "assets/projects/project-08.png"
+    ],
+    "createdAt": 1795810158583,
+    "updatedAt": 1795810158583
+  },
+  {
+    "id": "seed-10",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": null,
+    "category": "apps",
+    "cover": "assets/projects/project-09.png",
+    "photos": [
+      "assets/projects/project-09.png"
+    ],
+    "createdAt": 1795810158582,
+    "updatedAt": 1795810158582
+  },
+  {
+    "id": "seed-11",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": null,
+    "category": "landing",
+    "cover": "assets/projects/project-10.png",
+    "photos": [
+      "assets/projects/project-10.png"
+    ],
+    "createdAt": 1795810158581,
+    "updatedAt": 1795810158581
+  },
+  {
+    "id": "seed-12",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": null,
+    "category": "websites",
+    "cover": "assets/projects/project-11.png",
+    "photos": [
+      "assets/projects/project-11.png"
+    ],
+    "createdAt": 1795810158580,
+    "updatedAt": 1795810158580
+  },
+  {
+    "id": "seed-13",
+    "title": "UI/UX Design - Pet care app",
+    "subtitle": "UI/UX Design · Mobile App · 2026",
+    "viewerTitle": null,
+    "category": "landing",
+    "cover": "assets/projects/project-12.png",
+    "photos": [
+      "assets/projects/project-12.png"
+    ],
+    "createdAt": 1795810158579,
+    "updatedAt": 1795810158579
+  }
+]

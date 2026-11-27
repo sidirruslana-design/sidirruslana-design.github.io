@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio — Project editor</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/logo-f.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // admin pages need a GitHub token (see login.html)
+    if (!localStorage.getItem("folio-gh-token")) location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() + location.search));
+  </script>
+</head>
+<body>
+
+  <header class="header header--admin">
+    <div class="header__left">
+      <a class="btn-back" href="admin.html" id="back" aria-label="Back to projects">
+        <img src="assets/icon-back.svg" width="20" height="20" alt="">
+      </a>
+      <a class="logo" href="admin.html" id="logo-back" aria-label="Folio — back to projects">
+        <img src="assets/logo-f.svg" width="18" height="18" alt=""><span>olio</span>
+      </a>
+    </div>
+    <button class="btn btn--primary" type="button" id="open-publish">Publish</button>
+  </header>
+
+  <main class="editor">
+    <section class="editor__card" id="editor-card" aria-label="Project photos">
+      <ul class="editor__photos" id="photos"></ul>
+
+      <div class="editor__add">
+        <button class="editor__add-circle" type="button" data-add-photo aria-label="Add a photo or a video">
+          <img src="assets/icon-plus-lg.svg" width="40" height="40" alt="">
+        </button>
+        <button class="btn btn--outline" type="button" data-add-photo>Add a photo or a video</button>
+      </div>
+      <input type="file" id="photo-input" accept="image/*,video/*" multiple hidden>
+    </section>
+  </main>
+
+  <!-- Publish modal -->
+  <div class="dialog" id="publish-dialog" role="dialog" aria-modal="true" aria-labelledby="publish-heading" hidden>
+    <div class="dialog__backdrop" data-close></div>
+    <form class="publish" id="publish-form" novalidate>
+      <button class="publish__close" type="button" aria-label="Close" data-close>
+        <img src="assets/icon-cross-sm.svg" width="9.01203" height="9.01203" alt="">
+      </button>
+
+      <div class="publish__body">
+        <div class="publish__cover">
+          <p class="field__label">Project Cover <span>(required)</span></p>
+          <div class="cover-drop" id="cover-drop">
+            <div class="cover-drop__empty" id="cover-empty">
+              <button class="btn btn--primary" type="button" id="cover-upload">Upload Image</button>
+              <p class="cover-drop__hint">Minimum size of “808:632”<br>Gif files will not animate.</p>
+            </div>
+            <img class="cover-drop__image" id="cover-image" alt="Project cover" hidden>
+            <button class="cover-drop__replace" type="button" id="cover-replace" hidden>Change</button>
+          </div>
+          <input type="file" id="cover-input" accept="image/*" hidden>
+          <p class="field__error" id="cover-error" hidden>Please upload a cover image.</p>
+        </div>
+
+        <div class="publish__info">
+          <h2 class="publish__heading" id="publish-heading">PROJECT INFORMATION</h2>
+
+          <label class="field">
+            <span class="field__label">Title <span>(required)</span></span>
+            <input class="field__input" id="title" name="title" type="text" placeholder="Give your project a title" required autocomplete="off">
+          </label>
+
+          <label class="field">
+            <span class="field__label">Subtitle <span>(required)</span></span>
+            <input class="field__input" id="subtitle" name="subtitle" type="text" placeholder="Give your project a subtitle" required autocomplete="off">
+          </label>
+
+          <label class="field">
+            <span class="field__label">Category <span>(required)</span></span>
+            <select class="field__input" id="category" name="category" required>
+              <option value="apps">Applications</option>
+              <option value="websites">Websites</option>
+              <option value="landing">Landing pages</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <p class="field__error publish__error" id="publish-error" role="alert" hidden></p>
+      <div class="publish__actions">
+        <button class="btn btn--text" type="button" data-close>Cancel</button>
+        <button class="btn btn--primary" type="submit">Publish</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Unsaved changes -->
+  <div class="dialog" id="leave-dialog" role="alertdialog" aria-modal="true" aria-labelledby="leave-title" aria-describedby="leave-text" hidden>
+    <div class="dialog__backdrop" data-stay></div>
+    <div class="dialog__window">
+      <div class="dialog__text">
+        <h2 class="dialog__title" id="leave-title">You Have Unsaved Changes</h2>
+        <p class="dialog__body" id="leave-text">Would you like to save your changes before leaving the project editor?</p>
+      </div>
+      <div class="dialog__actions">
+        <button class="btn btn--primary" type="button" id="leave-discard">Don`t save</button>
+        <button class="btn btn--text" type="button" data-stay>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="store.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio — Projects</title>
+  <meta name="description" content="Selected projects: applications, websites and landing pages.">
+  <link rel="icon" href="assets/logo-f.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Arrived from the hero's "View projects"? Play the entry animation once.
+    try {
+      if (sessionStorage.getItem("folio-enter")) {
+        sessionStorage.removeItem("folio-enter");
+        document.documentElement.classList.add("is-entering");
+        setTimeout(() => document.documentElement.classList.remove("is-entering"), 2500);
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <a class="logo" href="index.html" aria-label="Folio — home">
+      <img src="assets/logo-f.svg" width="18" height="18" alt=""><span>olio</span>
+    </a>
+    <nav class="contacts" aria-label="Contacts">
+      <a class="contact" href="https://t.me/" target="_blank" rel="noopener">
+        <img src="assets/icon-telegram.svg" width="20" height="20" alt=""><span>Telegram</span>
+      </a>
+      <a class="contact" href="tel:+380986588115">
+        <img src="assets/icon-phone.svg" width="20" height="20" alt=""><span>098 65 88 115</span>
+      </a>
+      <a class="contact" href="mailto:">
+        <span class="contact__icon-box"><img src="assets/icon-email.svg" width="18.1673" height="17.333" alt=""></span><span>Email</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- ===== Projects ===== -->
+  <main class="projects" id="projects">
+    <div class="tabs" role="tablist" aria-label="Filter projects" id="tabs">
+      <button class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <!-- ===== Project viewer ===== -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+    <div class="viewer__backdrop" data-close></div>
+    <div class="viewer__card">
+      <div class="viewer__head">
+        <div>
+          <h2 class="viewer__title" id="viewer-title"></h2>
+          <p class="viewer__meta" id="viewer-meta"></p>
+        </div>
+        <button class="viewer__close" type="button" aria-label="Close" data-close>
+          <img src="assets/icon-cross.svg" width="11.265" height="11.265" alt="">
+        </button>
+      </div>
+      <div class="viewer__images" id="viewer-images"></div>
+    </div>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

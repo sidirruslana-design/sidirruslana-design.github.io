@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio — Admin login</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/logo-f.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+
+  <header class="header header--admin">
+    <a class="logo" href="index.html" aria-label="Folio — open site">
+      <img src="assets/logo-f.svg" width="18" height="18" alt=""><span>olio</span>
+    </a>
+  </header>
+
+  <main class="login">
+    <form class="login__card" id="login-form" novalidate>
+      <h1 class="publish__heading">ADMIN LOGIN</h1>
+      <label class="field">
+        <span class="field__label">GitHub access token</span>
+        <input class="field__input" id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required autofocus>
+      </label>
+      <p class="field__error" id="login-error" role="alert" hidden></p>
+      <button class="btn btn--primary login__submit" type="submit">Log in</button>
+      <div class="login__help">
+        Only people with write access to this site's repository can log in. No token yet?
+        <ol>
+          <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained token</a></li>
+          <li>Repository access: <b>Only select repositories</b> → this site's repository</li>
+          <li>Permissions → Repository → <b>Contents: Read and write</b></li>
+          <li>Generate, copy and paste it here</li>
+        </ol>
+        The token is kept only in this browser. Log out on shared computers.
+      </div>
+    </form>
+  </main>
+
+  <script src="site-config.js"></script>
+  <script src="store.js"></script>
+  <script>
+    (function () {
+      const S = window.FolioStore;
+      const params = new URLSearchParams(location.search);
+      // only allow local relative targets
+      const next = /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(params.get("next") || "") ? params.get("next") : "admin.html";
+      if (S.me()) return location.replace(next);
+
+      const form = document.getElementById("login-form");
+      const input = document.getElementById("token");
+      const error = document.getElementById("login-error");
+      const submit = form.querySelector("button");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!input.value.trim()) { input.classList.add("is-invalid"); input.focus(); return; }
+        submit.disabled = true;
+        submit.textContent = "Checking…";
+        error.hidden = true;
+        try {
+          await S.login(input.value);
+          location.replace(next);
+        } catch (err) {
+          error.textContent = err.message;
+          error.hidden = false;
+          input.classList.add("is-invalid");
+          input.select();
+          submit.disabled = false;
+          submit.textContent = "Log in";
+        }
+      });
+      input.addEventListener("input", () => input.classList.remove("is-invalid"));
+    })();
+  </script>
+</body>
+</html>

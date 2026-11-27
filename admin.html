@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio — Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/logo-f.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // admin pages need a GitHub token (see login.html)
+    if (!localStorage.getItem("folio-gh-token")) location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() + location.search));
+  </script>
+</head>
+<body>
+
+  <header class="header header--admin">
+    <a class="logo" href="index.html" aria-label="Folio — open site">
+      <img src="assets/logo-f.svg" width="18" height="18" alt=""><span>olio</span>
+    </a>
+    <nav class="contacts" aria-label="Contacts">
+      <a class="contact" href="https://t.me/" target="_blank" rel="noopener">
+        <img src="assets/icon-telegram.svg" width="20" height="20" alt=""><span>Telegram</span>
+      </a>
+      <a class="contact" href="tel:+380986588115">
+        <img src="assets/icon-phone.svg" width="20" height="20" alt=""><span>098 65 88 115</span>
+      </a>
+      <a class="contact" href="mailto:">
+        <span class="contact__icon-box"><img src="assets/icon-email.svg" width="18.1673" height="17.333" alt=""></span><span>Email</span>
+      </a>
+      <span class="usage" id="usage" title="Repository size (GitHub limit ≈ 1 GB)"></span>
+      <button class="btn btn--outline btn--sm" type="button" id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <main class="projects">
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Filter projects" id="tabs">
+      <button class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+    </div>
+      <div class="switcher" role="group" aria-label="Mode">
+        <span class="switcher__item is-active" aria-current="page">Designer</span>
+        <a class="switcher__item" href="projects.html">Viewer</a>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <a class="card-create" href="editor.html">
+        <span class="card-create__circle"><img src="assets/icon-plus.svg" width="24" height="24" alt=""></span>
+        <span class="btn btn--outline">Create a Project</span>
+      </a>
+    </div>
+  </main>
+
+  <!-- Card actions menu -->
+  <div class="menu" id="menu" role="menu" hidden>
+    <a class="menu__item" role="menuitem" id="menu-edit" href="#">
+      <img src="assets/icon-pencil.svg" width="20" height="20" alt="">Edit
+    </a>
+    <button class="menu__item menu__item--danger" role="menuitem" id="menu-delete" type="button">
+      <img src="assets/icon-delete.svg" width="20" height="20" alt="">Delete
+    </button>
+  </div>
+
+  <!-- Delete confirmation -->
+  <div class="dialog" id="delete-dialog" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-text" hidden>
+    <div class="dialog__backdrop" data-cancel></div>
+    <div class="dialog__window">
+      <div class="dialog__text">
+        <h2 class="dialog__title" id="delete-title">Delete</h2>
+        <p class="dialog__body" id="delete-text">Do you want to delete your project at all?</p>
+      </div>
+      <div class="dialog__actions">
+        <button class="btn btn--danger" type="button" id="delete-confirm">Delete</button>
+        <button class="btn btn--text btn--text-dark" type="button" data-cancel>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
