@@ -1,19 +1,5 @@
 [
   {
-    "id": "seed-01",
-    "title": "Intelsy - Your Chat",
-    "subtitle": "UI/UX Design · Landing · 2026",
-    "viewerTitle": null,
-    "category": "landing",
-    "cover": "assets/projects/intelsy-01.png",
-    "photos": [
-      "assets/projects/intelsy-01.png",
-      "assets/projects/intelsy-02.png"
-    ],
-    "createdAt": 1795810158591,
-    "updatedAt": 1795810158591
-  },
-  {
     "id": "seed-02",
     "title": "UI/UX Design - Pet care app",
     "subtitle": "UI/UX Design · Mobile App · 2026",
