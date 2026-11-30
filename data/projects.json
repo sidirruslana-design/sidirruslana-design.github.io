@@ -1,27 +1,5 @@
 [
   {
-    "id": "p-0e3d6a7be63d",
-    "title": "Folio",
-    "subtitle": "Portfolio · Website",
-    "viewerTitle": null,
-    "category": "websites",
-    "cover": "media/766eac1f390ac87d28e8ce17774ea8d9.png",
-    "photos": [
-      "media/c2b61eefda47adef94998426f4c98af3.mp4",
-      "media/ce7105556bfcad518699645e21caae9b.png",
-      "media/9dc6c161d874038b123b93e10e0607c8.png",
-      "media/d21f603e69259023e6b6c53e78f1167b.png",
-      "media/7ad3ff7032f2235f74bf9078683cf6c6.png",
-      "media/3ddb54014fff18de27c020e85f20100d.png",
-      "media/87a90657b6c1d6edd890efeb1500cd2e.png",
-      "media/79cec05e82d64bbf47497fd2be2e5b52.png",
-      "media/379c1e8e4c9ef79e82de54a6cec9ff1e.png",
-      "media/81c7c97b77d38a46b6ffaef554e24341.png"
-    ],
-    "createdAt": 1796038699103,
-    "updatedAt": 1796038699103
-  },
-  {
     "id": "p-e99856039da0",
     "title": "Prozoro Radar",
     "subtitle": "Tracker · Website · Telegram Bot",
