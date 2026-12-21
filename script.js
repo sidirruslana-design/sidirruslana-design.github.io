@@ -57,7 +57,7 @@ function openViewer(index) {
     S.mediaHTML(item, "viewer__image", `${p.title} — ${i + 1}`)).join("");
   lastFocused = document.activeElement;
   viewer.hidden = false;
-  viewer.scrollTop = 0;
+  viewerImages.scrollTop = 0;
   document.body.classList.add("is-locked");
   viewer.querySelector(".viewer__close").focus();
 }
