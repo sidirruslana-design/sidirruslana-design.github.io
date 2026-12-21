@@ -376,10 +376,20 @@ body.is-locked { overflow: hidden; }
   gap: 12px;
 }
 .viewer__head {
+  position: sticky;
+  top: 8px;
+  z-index: 2;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+  /* stays on top while scrolling the project, over a translucent blurred fill */
+  margin: -12px -16px 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(24, 24, 27, .55);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
 }
 .viewer__title {
   margin: 0;
